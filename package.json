@@ -1,0 +1,15 @@
+{
+  "name": "daymark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daymark - a Persian RTL personal operating system for time, habits, reflections, and trade journaling.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "test:browser": "node --test test/browser.e2e.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

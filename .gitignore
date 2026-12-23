@@ -1,0 +1,11 @@
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
+coverage/
