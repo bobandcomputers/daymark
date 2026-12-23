@@ -79,10 +79,10 @@
   }
 
   const FA_TEXT = new Map([
-    ["PERSONAL OPERATING SYSTEM", "سیستم شخصی زندگی"], ["Make the day", "روز را"], ["count.", "بساز."],
-    ["One clear place for your time, your growth, and your trades. Notice the pattern. Choose the next move.", "یک جای روشن برای زمان، رشد و معامله‌هایت. الگو را ببین و قدم بعدی را انتخاب کن."],
-    ["A private space for intentional progress", "فضایی خصوصی برای پیشرفت آگاهانه"], ["WELCOME BACK", "خوش برگشتی"],
-    ["Sign in to your day.", "وارد روزت شو."], ["Continue where you left off.", "از همان‌جایی که ماندی ادامه بده."],
+    ["PERSONAL OPERATING SYSTEM", "انظباط شخصی"], ["Make the day", "برنامه ی امروز رو"], ["count.", "کامل بچین"],
+    ["One clear place for your time, your growth, and your trades. Notice the pattern. Choose the next move.", "یه صفحه شخصی برای اینکه پلن روزانه اتو بنویسی و خودتو منظم نگه داری"],
+    ["A private space for intentional progress", "تغییرات بزرگ از تغییرات کوچک تشکیل میشن"], ["WELCOME BACK", "خوش اومدی"],
+    ["Sign in to your day.", "وارد کنترل پنل روزانه ات شو"], ["Continue where you left off.", "از همان‌جایی که ماندی ادامه بده."],
     ["Sign in", "ورود"], ["Create account", "ساخت حساب"], ["Account access", "دسترسی به حساب"],
     ["Username", "نام کاربری"], ["your username", "نام کاربری شما"], ["Display name", "نام نمایشی"], ["how should we call you?", "دوست داری چطور صدایت کنیم؟"],
     ["Password", "رمز عبور"], ["12 characters or more", "حداقل ۱۲ نویسه"], ["SHOW", "نمایش"], ["HIDE", "پنهان"],
@@ -115,7 +115,7 @@
   function localizeUI() {
     document.documentElement.lang = "fa";
     document.documentElement.dir = "rtl";
-    document.title = "Daymark — روز را بساز";
+    document.title = "Daymark — برنامه ی امروز رو کامل بچین";
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);

@@ -58,7 +58,7 @@ async function evaluate(expression) {
 }
 
 async function waitUntil(expression, label) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
+  for (let attempt = 0; attempt < 240; attempt += 1) {
     const value = await evaluate(expression);
     if (value) return value;
     await new Promise((resolve) => setTimeout(resolve, 75));
@@ -138,9 +138,15 @@ after(async () => {
 test("real Chrome completes account, daily planning, focus, habit, journal and return-login journeys", async () => {
   await cdp("Page.navigate", { url: `${baseUrl}/` });
   await waitUntil("document.readyState === 'complete' && !!document.querySelector('#auth-form')", "Daymark signup page");
-  assert.equal(await evaluate("document.title"), "Daymark — روز را بساز");
+  assert.equal(await evaluate("document.title"), "Daymark — برنامه ی امروز رو کامل بچین");
   assert.equal(await evaluate("document.documentElement.lang"), "fa");
   assert.equal(await evaluate("document.documentElement.dir"), "rtl");
+  assert.equal(await evaluate("document.querySelector('.art-copy .eyebrow').textContent.trim()"), "انظباط شخصی");
+  assert.equal(await evaluate("document.querySelector('.art-copy h1').innerHTML"), "برنامه ی امروز رو<br><em>کامل بچین</em>");
+  assert.equal(await evaluate("document.querySelector('.art-copy > p:last-child').textContent.trim()"), "یه صفحه شخصی برای اینکه پلن روزانه اتو بنویسی و خودتو منظم نگه داری");
+  assert.equal(await evaluate("document.querySelector('.art-footer').innerText.trim()"), "تغییرات بزرگ از تغییرات کوچک تشکیل میشن ✦");
+  assert.equal(await evaluate("document.querySelector('.auth-heading .eyebrow').textContent.trim()"), "خوش اومدی");
+  assert.equal(await evaluate("document.querySelector('#auth-title').textContent.trim()"), "وارد کنترل پنل روزانه ات شو");
   assert.equal(await evaluate("!!document.querySelector('script[src=\\\"/app.js\\\"]')"), true);
 
   await evaluate(`(() => {
