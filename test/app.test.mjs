@@ -289,4 +289,7 @@ test("the public app shell and client assets are served with restrictive browser
   const font = await fetch(`${baseUrl}/fonts/vazirmatn-arabic-wght-normal.woff2`);
   assert.equal(font.status, 200);
   assert.match(font.headers.get("content-type"), /font\/woff2/);
+  const theme = await fetch(`${baseUrl}/theme-light.css`);
+  assert.equal(theme.status, 200);
+  assert.match(theme.headers.get("content-type"), /text\/css/);
 });

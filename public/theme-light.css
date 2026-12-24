@@ -1,0 +1,174 @@
+/* Daymark light theme: bright surfaces and high-contrast forest-green text. */
+html.theme-light {
+  color-scheme: light;
+  --bg: #f3f7f1;
+  --surface: #ffffff;
+  --surface-2: #f7faf5;
+  --surface-3: #e8f1e7;
+  --border: #cedbcc;
+  --text: #193426;
+  --muted: #526b59;
+  --soft: #344d3c;
+  --gold: #925e16;
+  --mint: #3d744b;
+  --green: #477c50;
+  --shape-cyan: #168d9b;
+  --shape-teal: #2c8b72;
+  --shape-blue: #5b6fc4;
+  --shape-violet: #8460be;
+}
+
+html.theme-light,
+html.theme-light body,
+html.theme-light #app,
+html.theme-light .auth-shell,
+html.theme-light .dashboard-shell,
+html.theme-light .dashboard-main {
+  background: #f3f7f1 !important;
+  color: #193426 !important;
+}
+
+html.theme-light .auth-panel {
+  background: #fbfdf9 !important;
+  color: #193426 !important;
+}
+
+html.theme-light .auth-art {
+  background: radial-gradient(ellipse at 72% 22%, #eaf4e8 0%, #dbeedc 48%, #cbe4cf 100%) !important;
+  color: #183d28 !important;
+}
+
+html.theme-light .auth-art .art-copy h1 { color: #193f29 !important; }
+html.theme-light .auth-art .art-copy h1 em { color: #805814 !important; }
+html.theme-light .auth-art .art-copy > p:last-child,
+html.theme-light .auth-art .art-footer,
+html.theme-light .art-orbit .orbit-core small { color: #385a40 !important; }
+html.theme-light .auth-art .eyebrow,
+html.theme-light .auth-heading .eyebrow { color: #6f4810 !important; }
+
+html.theme-light .auth-heading h2,
+html.theme-light .dashboard-main .welcome-row h1,
+html.theme-light .section-title-row h2,
+html.theme-light .journal-note h2,
+html.theme-light .quote-panel h2,
+html.theme-light .reflection-side h2 { color: #193426 !important; }
+
+html.theme-light .auth-heading > p:last-child,
+html.theme-light .auth-privacy,
+html.theme-light .welcome-row p:last-child,
+html.theme-light .topbar-greeting,
+html.theme-light .section-caption,
+html.theme-light .app-footer { color: #526b59 !important; }
+html.theme-light .field-label,
+html.theme-light .dialog-field > span { color: #344d3c !important; }
+
+html.theme-light .auth-tabs,
+html.theme-light .input-wrap,
+html.theme-light .today-button,
+html.theme-light .date-arrow,
+html.theme-light .dialog-input,
+html.theme-light .icon-button {
+  background: #ffffff !important;
+  border-color: #b8ccb9 !important;
+  color: #263d2e !important;
+}
+
+html.theme-light .input-wrap input,
+html.theme-light .dialog-input { color: #263d2e !important; }
+html.theme-light .input-wrap input::placeholder,
+html.theme-light .dialog-input::placeholder { color: #617568 !important; opacity: 1; }
+html.theme-light .auth-tab { color: #526b59 !important; }
+html.theme-light .auth-tab.is-active { background: #e2efe0 !important; color: #244b2d !important; }
+html.theme-light .password-toggle { color: #42634a !important; }
+html.theme-light .primary-button { background: #386747 !important; color: #ffffff !important; }
+html.theme-light .primary-button:hover { background: #2d573a !important; }
+html.theme-light .form-note { color: #526b59 !important; }
+html.theme-light .form-message { color: #963d2f !important; }
+html.theme-light .form-message.is-success { color: #2f6a3b !important; }
+
+html.theme-light .sidebar {
+  background: #fbfdf9 !important;
+  border-color: #d2dfd0 !important;
+}
+html.theme-light .sidebar-brand,
+html.theme-light .profile-meta strong { color: #193426 !important; }
+html.theme-light .nav-caption { color: #617568 !important; }
+html.theme-light .nav-item { color: #425b48 !important; }
+html.theme-light .nav-item:hover { background: #eaf2e8 !important; color: #244b2d !important; }
+html.theme-light .nav-item.is-active { background: #deeddb !important; color: #295e37 !important; }
+html.theme-light .profile-meta small,
+html.theme-light .logout-mark { color: #617568 !important; }
+html.theme-light .avatar { background: #dcebd9 !important; color: #315d3a !important; }
+html.theme-light .date-heading,
+html.theme-light .date-arrow { color: #193426 !important; }
+html.theme-light .date-chip { background: #ffffff !important; border-color: #c9d9c8 !important; color: #385a40 !important; }
+
+html.theme-light .section-panel,
+html.theme-light .metric-card {
+  background: #ffffff !important;
+  border-color: #d5e1d3 !important;
+  color: #193426 !important;
+  box-shadow: 0 8px 24px #345c3a0c !important;
+}
+html.theme-light .metric-card.primary { background: linear-gradient(145deg, #e2f0df, #d1e8cf) !important; border-color: #bfd7bb !important; }
+html.theme-light .metric-label,
+html.theme-light .metric-hint,
+html.theme-light .metric-unit { color: #526b59 !important; }
+html.theme-light .mini-progress { background: #d5e4d1 !important; }
+html.theme-light .mini-progress-fill::-webkit-progress-value,
+html.theme-light .mini-progress-fill::-moz-progress-bar { background: #6a9c62 !important; }
+html.theme-light .task-name,
+html.theme-light .habit-info strong,
+html.theme-light .time-name,
+html.theme-light .goal-row,
+html.theme-light .trade-pair strong { color: #233c2a !important; }
+html.theme-light .task-sub,
+html.theme-light .habit-info small,
+html.theme-light .time-category,
+html.theme-light .time-minutes,
+html.theme-light .trade-side,
+html.theme-light .goal-target { color: #596f5d !important; }
+html.theme-light .task-row,
+html.theme-light .habit-row,
+html.theme-light .time-row,
+html.theme-light .trade-row { border-color: #e1e9de !important; }
+html.theme-light .task-check,
+html.theme-light .habit-check { background: #f6faf4 !important; border-color: #9cb79a !important; }
+html.theme-light .task-check:checked,
+html.theme-light .habit-row.is-checked .habit-check { background: #608a5c !important; border-color: #608a5c !important; color: #ffffff !important; }
+html.theme-light .small-button,
+html.theme-light .add-button,
+html.theme-light .panel-action { background: #eaf3e7 !important; border-color: #c4d8c1 !important; color: #315e39 !important; }
+html.theme-light .empty-state { color: #526b59 !important; }
+html.theme-light .empty-state strong { color: #294a31 !important; }
+
+html.theme-light .timer-panel { background: linear-gradient(145deg, #e6f1e2, #d5e8d2) !important; border-color: #bcd2b9 !important; }
+html.theme-light .timer-panel .section-title-row h2,
+html.theme-light .timer-copy strong,
+html.theme-light .timer-display { color: #24452a !important; }
+html.theme-light .timer-panel .section-caption,
+html.theme-light .timer-copy p { color: #526b59 !important; }
+html.theme-light .timer-ring:before { background: #dcebd9 !important; }
+html.theme-light .timer-track { stroke: #c5d8c1 !important; }
+html.theme-light .timer-action { background: #f8fbf6 !important; border-color: #9eb99b !important; color: #315c39 !important; }
+html.theme-light .timer-action.primary { background: #386747 !important; color: #ffffff !important; }
+html.theme-light .trade-outcome,
+html.theme-light .trade-return,
+html.theme-light .follow-icon { color: #3c7045 !important; }
+
+html.theme-light .journal-note,
+html.theme-light .quote-panel,
+html.theme-light .reflection-side { background: #e7f1e4 !important; border-color: #c8ddc5 !important; }
+html.theme-light .journal-note p,
+html.theme-light .quote-panel p,
+html.theme-light .reflection-side p { color: #445e49 !important; }
+html.theme-light .entry-dialog { background: #fbfdf9 !important; color: #193426 !important; border-color: #cfddcd !important; }
+html.theme-light .entry-dialog::backdrop { background: #263b2c66 !important; }
+html.theme-light .trade-option span { background: #f7faf5 !important; border-color: #cadbc8 !important; color: #425b48 !important; }
+html.theme-light .trade-option input:checked + span { background: #e2efe0 !important; border-color: #8eb08c !important; color: #284d31 !important; }
+html.theme-light .checkbox-field { color: #344d3c !important; }
+html.theme-light .mobile-nav { background: #fbfdf9 !important; border-color: #d2dfd0 !important; }
+html.theme-light .mobile-nav button { color: #596f5d !important; }
+html.theme-light .mobile-nav button.is-active,
+html.theme-light .mobile-nav button.is-active span:first-child { color: #315e39 !important; }
+html.theme-light .ambient-shape { border-color: color-mix(in srgb, var(--shape-color), transparent 18%); background: color-mix(in srgb, var(--shape-color), transparent 78%); }

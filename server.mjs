@@ -698,7 +698,7 @@ export function createApp({ databasePath = join(PROJECT_DIR, "data", "daymark.sq
         if (result !== null) return result;
         return sendJson(response, 404, { error: "Not found" });
       }
-      if (request.method === "GET" && (["/", "/app.js", "/styles.css"].includes(url.pathname) || /^\/fonts\/[A-Za-z0-9._-]+\.woff2$/.test(url.pathname))) {
+      if (request.method === "GET" && (["/", "/app.js", "/styles.css", "/theme-light.css"].includes(url.pathname) || /^\/fonts\/[A-Za-z0-9._-]+\.woff2$/.test(url.pathname))) {
         const filename = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
         try {
           const body = readFileSync(join(PUBLIC_DIR, filename));

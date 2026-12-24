@@ -151,7 +151,9 @@ test("real Chrome completes account, daily planning, focus, habit, journal and r
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.ambient-field')).pointerEvents"), "none", "background shapes do not block clicks");
   assert.equal(await evaluate("document.querySelector('[data-theme-toggle]').getAttribute('aria-label')"), "تغییر به حالت روشن");
   await evaluate("document.querySelector('[data-theme-toggle]').click()");
-  assert.equal(await evaluate("document.documentElement.dataset.theme"), "light");
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  const lightAuthColors = await evaluate("(() => { const lum=(value)=>{const m=value.match(/\\d+/g);return m?0.2126*Number(m[0])+0.7152*Number(m[1])+0.0722*Number(m[2]):0}; const body=getComputedStyle(document.body).backgroundColor; const panel=getComputedStyle(document.querySelector('.auth-panel')).backgroundColor; const title=getComputedStyle(document.querySelector('#auth-title')).color; const art=getComputedStyle(document.querySelector('.auth-art')); return JSON.stringify({body,panel,title,titleLuminance:lum(title),artBackground:art.backgroundImage}); })()");
+  assert.ok(await evaluate("(() => { const lum=(value)=>{const m=value.match(/\\d+/g);return m?0.2126*Number(m[0])+0.7152*Number(m[1])+0.0722*Number(m[2]):0}; return lum(getComputedStyle(document.body).backgroundColor)>220 && lum(getComputedStyle(document.querySelector('.auth-panel')).backgroundColor)>230 && lum(getComputedStyle(document.querySelector('#auth-title')).color)<100; })()"), `light auth needs bright surfaces and dark readable headings: ${lightAuthColors}`);
   assert.equal(await evaluate("localStorage.getItem('daymark-theme')"), "light");
   assert.equal(await evaluate("document.querySelector('[data-theme-toggle]').getAttribute('aria-label')"), "تغییر به حالت تیره");
   await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
@@ -172,6 +174,11 @@ test("real Chrome completes account, daily planning, focus, habit, journal and r
   })()`);
   const dashboard = await waitUntil("document.querySelector('.dashboard-shell') && document.querySelector('[data-add=task]')", "interactive authenticated dashboard");
   assert.ok(dashboard);
+  await evaluate("document.querySelector('[data-theme-toggle]').click()");
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  const lightSurfaceColors = await evaluate("(() => { const lum=(value)=>{const m=value.match(/\\d+/g);return m?0.2126*Number(m[0])+0.7152*Number(m[1])+0.0722*Number(m[2]):0}; const shell=getComputedStyle(document.querySelector('.dashboard-shell')).backgroundColor; const main=getComputedStyle(document.querySelector('.dashboard-main')).backgroundColor; const card=getComputedStyle(document.querySelector('.section-panel')).backgroundColor; const rail=getComputedStyle(document.querySelector('.sidebar')).backgroundColor; const heading=getComputedStyle(document.querySelector('.welcome-row h1')).color; return JSON.stringify({shell,main,card,rail,heading,brightness:[shell,main,card,rail].map(lum),headingBrightness:lum(heading)}); })()");
+  assert.ok(await evaluate("(() => { const lum=(value)=>{const m=value.match(/\\d+/g);return m?0.2126*Number(m[0])+0.7152*Number(m[1])+0.0722*Number(m[2]):0}; const selectors=['.dashboard-shell','.dashboard-main','.section-panel','.sidebar']; const surfaces=selectors.map(s=>getComputedStyle(document.querySelector(s)).backgroundColor); const heading=getComputedStyle(document.querySelector('.welcome-row h1')).color; return surfaces.every(c=>lum(c)>215)&&lum(heading)<110; })()"), `light dashboard needs bright canvas, rail, cards, and dark headings: ${lightSurfaceColors}`);
+  await evaluate("document.querySelector('[data-theme-toggle]').click()");
   await cdp("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false, screenWidth: 1280, screenHeight: 900 });
   await new Promise((resolve) => setTimeout(resolve, 180));
   const desktopShot = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false, fromSurface: true });
