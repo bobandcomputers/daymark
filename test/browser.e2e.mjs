@@ -147,6 +147,19 @@ test("real Chrome completes account, daily planning, focus, habit, journal and r
   assert.equal(await evaluate("document.querySelector('.art-footer').innerText.trim()"), "تغییرات بزرگ از تغییرات کوچک تشکیل میشن ✦");
   assert.equal(await evaluate("document.querySelector('.auth-heading .eyebrow').textContent.trim()"), "خوش اومدی");
   assert.equal(await evaluate("document.querySelector('#auth-title').textContent.trim()"), "وارد کنترل پنل روزانه ات شو");
+  assert.ok(await evaluate("document.querySelectorAll('.ambient-shape').length >= 20"), "the background contains a dense set of floating shapes");
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.ambient-field')).pointerEvents"), "none", "background shapes do not block clicks");
+  assert.equal(await evaluate("document.querySelector('[data-theme-toggle]').getAttribute('aria-label')"), "تغییر به حالت روشن");
+  await evaluate("document.querySelector('[data-theme-toggle]').click()");
+  assert.equal(await evaluate("document.documentElement.dataset.theme"), "light");
+  assert.equal(await evaluate("localStorage.getItem('daymark-theme')"), "light");
+  assert.equal(await evaluate("document.querySelector('[data-theme-toggle]').getAttribute('aria-label')"), "تغییر به حالت تیره");
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.ambient-shape')).animationName"), "none", "reduced motion freezes the decorative shapes");
+  await cdp("Emulation.setEmulatedMedia", { features: [] });
+  await evaluate("document.querySelector('[data-theme-toggle]').click()");
+  assert.equal(await evaluate("document.documentElement.dataset.theme"), "dark");
+  assert.equal(await evaluate("localStorage.getItem('daymark-theme')"), "dark");
   assert.equal(await evaluate("!!document.querySelector('script[src=\\\"/app.js\\\"]')"), true);
 
   await evaluate(`(() => {

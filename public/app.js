@@ -21,6 +21,81 @@
     timer: { selected: 25, remaining: 25 * 60, running: false, interval: null },
   };
 
+  const THEME_KEY = "daymark-theme";
+  const AMBIENT_SHAPES = [
+    ["circle", "6%", "10%", "74px", "118px", "-92px", "11s", "-1.5s", "18deg", "cyan"],
+    ["ring", "18%", "62%", "132px", "-146px", "84px", "14s", "-7s", "64deg", "violet"],
+    ["square", "29%", "22%", "58px", "92px", "130px", "9s", "-4s", "-24deg", "blue"],
+    ["circle", "38%", "76%", "96px", "-110px", "-76px", "16s", "-10s", "112deg", "teal"],
+    ["ring", "48%", "12%", "180px", "152px", "90px", "18s", "-3s", "-36deg", "cyan"],
+    ["square", "57%", "54%", "82px", "-72px", "-118px", "12s", "-8s", "75deg", "violet"],
+    ["circle", "68%", "17%", "52px", "108px", "-150px", "10s", "-2s", "144deg", "blue"],
+    ["ring", "78%", "70%", "110px", "-128px", "56px", "15s", "-11s", "-72deg", "teal"],
+    ["square", "89%", "33%", "46px", "62px", "104px", "8s", "-5s", "34deg", "cyan"],
+    ["circle", "10%", "84%", "62px", "148px", "-52px", "13s", "-9s", "88deg", "violet"],
+    ["ring", "23%", "39%", "70px", "-104px", "-112px", "10s", "-1s", "-18deg", "blue"],
+    ["square", "34%", "5%", "38px", "72px", "-92px", "17s", "-12s", "132deg", "teal"],
+    ["circle", "45%", "46%", "126px", "-158px", "112px", "14s", "-6s", "52deg", "cyan"],
+    ["ring", "53%", "88%", "88px", "116px", "-84px", "12s", "-2s", "-100deg", "violet"],
+    ["square", "64%", "38%", "64px", "-86px", "-126px", "9s", "-7s", "-55deg", "blue"],
+    ["circle", "73%", "8%", "44px", "96px", "122px", "15s", "-13s", "28deg", "teal"],
+    ["ring", "84%", "52%", "146px", "-132px", "-64px", "18s", "-5s", "98deg", "cyan"],
+    ["square", "94%", "78%", "54px", "-66px", "-120px", "11s", "-8s", "-42deg", "violet"],
+    ["circle", "3%", "45%", "36px", "74px", "-74px", "8s", "-3s", "158deg", "blue"],
+    ["ring", "16%", "91%", "98px", "-108px", "-88px", "16s", "-6s", "-12deg", "teal"],
+    ["square", "41%", "28%", "42px", "132px", "74px", "13s", "-4s", "68deg", "cyan"],
+    ["circle", "62%", "64%", "70px", "-120px", "-108px", "10s", "-9s", "120deg", "violet"],
+    ["ring", "80%", "24%", "120px", "108px", "-68px", "15s", "-1s", "-88deg", "blue"],
+    ["square", "97%", "6%", "32px", "-76px", "96px", "9s", "-6s", "44deg", "teal"],
+  ];
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    applyTheme(saved === "light" ? "light" : "dark", false);
+  }
+
+  function applyTheme(theme, animate = true) {
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    root.classList.toggle("theme-light", theme === "light");
+    if (animate) root.classList.add("theme-transitioning");
+    localStorage.setItem(THEME_KEY, theme);
+    updateThemeControls();
+    if (animate) setTimeout(() => root.classList.remove("theme-transitioning"), 520);
+  }
+
+  function updateThemeControls() {
+    const light = document.documentElement.dataset.theme === "light";
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.classList.toggle("is-light", light);
+      const label = light ? "تغییر به حالت تیره" : "تغییر به حالت روشن";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      const text = button.querySelector(".theme-label");
+      if (text) text.textContent = label;
+    });
+  }
+
+  function toggleTheme() {
+    applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+  }
+
+  function themeToggleMarkup() {
+    return `<button class="theme-toggle${document.documentElement.dataset.theme === "light" ? " is-light" : ""}" data-theme-toggle type="button" aria-label="" title=""><span class="theme-icon" aria-hidden="true"><i class="theme-rays"></i><i class="theme-core"></i><i class="theme-shadow"></i></span><span class="theme-label"></span></button>`;
+  }
+
+  function ambientMarkup() {
+    return `<div class="ambient-field" aria-hidden="true">${AMBIENT_SHAPES.map(([shape, x, y, size, dx, dy, duration, delay, rotation, color]) => `<i class="ambient-shape ${shape}" style="--x:${x};--y:${y};--size:${size};--dx:${dx};--dy:${dy};--duration:${duration};--delay:${delay};--rotation:${rotation};--shape-color:var(--shape-${color})"></i>`).join("")}</div>`;
+  }
+
+  function hydrateAmbientFields() {
+    document.querySelectorAll(".ambient-field:empty").forEach((field) => {
+      field.innerHTML = AMBIENT_SHAPES.map(([shape, x, y, size, dx, dy, duration, delay, rotation, color]) => `<i class="ambient-shape ${shape}" style="--x:${x};--y:${y};--size:${size};--dx:${dx};--dy:${dy};--duration:${duration};--delay:${delay};--rotation:${rotation};--shape-color:var(--shape-${color})"></i>`).join("");
+    });
+  }
+
+  initTheme();
+
   const esc = (value) => {
     const node = document.createElement("span");
     node.textContent = value == null ? "" : String(value);
@@ -143,13 +218,14 @@
   function authMarkup() {
     return `<section class="auth-shell">
       <section class="auth-art">
-        <a class="brand-mark" href="/" aria-label="Daymark home"><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></a>
+        ${ambientMarkup()}
+        <div class="art-topline"><a class="brand-mark" href="/" aria-label="Daymark home"><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></a>${themeToggleMarkup()}</div>
         <div class="art-copy"><p class="eyebrow">PERSONAL OPERATING SYSTEM</p><h1>Make the day<br><em>count.</em></h1><p>One clear place for your time, your growth, and your trades. Notice the pattern. Choose the next move.</p></div>
         <div class="art-orbit" aria-hidden="true"><div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span><div class="orbit-core"><span class="core-line"></span><b>01</b><small>START HERE</small></div></div>
         <p class="art-footer">A private space for intentional progress <span>✦</span></p>
       </section>
-      <section class="auth-panel"><div class="auth-panel-inner">
-        <div class="mobile-brand brand-mark"><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></div>
+      <section class="auth-panel"><div class="ambient-field" aria-hidden="true"></div><div class="auth-panel-inner">
+        <div class="auth-mobile-top"><div class="mobile-brand brand-mark"><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></div>${themeToggleMarkup()}</div>
         <div class="auth-heading"><p class="eyebrow">WELCOME BACK</p><h2 id="auth-title">Sign in to your day.</h2><p id="auth-subtitle">Continue where you left off.</p></div>
         <div class="auth-tabs" role="tablist" aria-label="Account access"><button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-mode="login">Sign in</button><button class="auth-tab" type="button" role="tab" aria-selected="false" data-mode="register">Create account</button></div>
         <form id="auth-form" novalidate>
@@ -287,7 +363,7 @@
   function dashboardMarkup() {
     const displayDate = formatDate(state.date);
     const badgeDate = formatDate(state.date, { year: "numeric", month: "long", day: "numeric" });
-    return `<div class="dashboard-shell"><aside class="sidebar"><a class="brand-mark sidebar-brand" href="#" data-home><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></a><p class="nav-caption">YOUR SPACE</p><nav class="nav-list" aria-label="Main navigation">${navMarkup()}</nav><div class="sidebar-spacer"></div><div class="sidebar-divider"></div><button class="profile-button" data-logout type="button"><span class="avatar">${esc(initials(state.user.displayName))}</span><span class="profile-meta"><strong>${esc(state.user.displayName)}</strong><small>@${esc(state.user.username)}</small></span><span class="logout-mark" aria-hidden="true">↪</span></button></aside><section class="dashboard-main"><header class="topbar"><div class="date-switch"><button class="date-arrow" data-date-shift="-1" type="button" aria-label="Previous day">‹</button><h2 class="date-heading">${esc(displayDate)}</h2><button class="date-arrow" data-date-shift="1" type="button" aria-label="Next day">›</button></div><div class="topbar-right"><span class="topbar-greeting">${esc(state.user.displayName)}</span><button class="today-button" data-today type="button">Today</button></div></header><div class="welcome-row"><div><p class="eyebrow">${state.view === "today" ? "A QUIET PLACE TO BEGIN" : esc(state.view.toUpperCase())}</p><h1 id="welcome-title">${state.view === "today" ? `روز خوبی داشته باشی، <bdi dir="auto">${esc(state.user.displayName)}</bdi>.` : esc(navItems().find((item) => item[0] === state.view)?.[2] || "Daymark")}</h1><p>${state.view === "today" ? "Make space for what matters." : `Your ${esc(state.view)} in one clear view.`}</p></div><span class="date-chip">${esc(badgeDate)}</span></div>${viewMarkup()}<footer class="app-footer"><span>DAYMARK · MAKE THE DAY COUNT</span><span>PRIVATE BY DEFAULT</span></footer></section><nav class="mobile-nav" aria-label="Mobile navigation">${navMarkup(true)}<button class="mobile-nav-item mobile-add" data-add="task" type="button"><span>＋</span><span>Add</span></button></nav></div>`;
+    return `<div class="dashboard-shell">${ambientMarkup()}<aside class="sidebar"><a class="brand-mark sidebar-brand" href="#" data-home><span class="brand-sun" aria-hidden="true"></span><span>DAYMARK</span></a><p class="nav-caption">YOUR SPACE</p><nav class="nav-list" aria-label="Main navigation">${navMarkup()}</nav><div class="sidebar-spacer"></div><div class="sidebar-divider"></div><button class="profile-button" data-logout type="button"><span class="avatar">${esc(initials(state.user.displayName))}</span><span class="profile-meta"><strong>${esc(state.user.displayName)}</strong><small>@${esc(state.user.username)}</small></span><span class="logout-mark" aria-hidden="true">↪</span></button></aside><section class="dashboard-main"><header class="topbar"><div class="date-switch"><button class="date-arrow" data-date-shift="-1" type="button" aria-label="Previous day">‹</button><h2 class="date-heading">${esc(displayDate)}</h2><button class="date-arrow" data-date-shift="1" type="button" aria-label="Next day">›</button></div><div class="topbar-right"><span class="topbar-greeting">${esc(state.user.displayName)}</span>${themeToggleMarkup()}<button class="today-button" data-today type="button">Today</button></div></header><div class="welcome-row"><div><p class="eyebrow">${state.view === "today" ? "A QUIET PLACE TO BEGIN" : esc(state.view.toUpperCase())}</p><h1 id="welcome-title">${state.view === "today" ? `روز خوبی داشته باشی، <bdi dir="auto">${esc(state.user.displayName)}</bdi>.` : esc(navItems().find((item) => item[0] === state.view)?.[2] || "Daymark")}</h1><p>${state.view === "today" ? "Make space for what matters." : `Your ${esc(state.view)} in one clear view.`}</p></div><span class="date-chip">${esc(badgeDate)}</span></div>${viewMarkup()}<footer class="app-footer"><span>DAYMARK · MAKE THE DAY COUNT</span><span>PRIVATE BY DEFAULT</span></footer></section><nav class="mobile-nav" aria-label="Mobile navigation">${navMarkup(true)}<button class="mobile-nav-item mobile-add" data-add="task" type="button"><span>＋</span><span>Add</span></button></nav></div>`;
   }
 
   async function loadData() {
@@ -312,6 +388,7 @@
     if (!state.user) return;
     app.innerHTML = dashboardMarkup();
     localizeUI();
+    updateThemeControls();
     updateTimerDisplay();
   }
 
@@ -320,6 +397,7 @@
     state.csrfToken = "";
     app.innerHTML = authMarkup();
     localizeUI();
+    updateThemeControls();
     toggleAuthMode("login");
     if (message) setMessage("auth-message", message);
   }
@@ -480,6 +558,7 @@
   }
 
   document.addEventListener("click", async (event) => {
+    if (event.target.closest("[data-theme-toggle]")) { toggleTheme(); return; }
     const mode = event.target.closest("[data-mode]");
     if (mode) { toggleAuthMode(mode.dataset.mode); return; }
     if (event.target.closest(".password-toggle")) {
@@ -543,7 +622,9 @@
   async function bootstrap() {
     const initialAuth = document.querySelector("#auth-form");
     if (initialAuth) toggleAuthMode("login");
+    hydrateAmbientFields();
     localizeUI();
+    updateThemeControls();
     try {
       const result = await api("/api/me");
       state.user = result.user;
